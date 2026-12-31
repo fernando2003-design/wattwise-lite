@@ -6,7 +6,15 @@ import za.co.wattwise.repository.ElectricityPurchaseRepository;
 import za.co.wattwise.service.ElectricityPurchaseService;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.time.YearMonth;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.TreeMap;
 
 public class ElectricityPurchaseServiceDemo {
 
@@ -21,6 +29,7 @@ public class ElectricityPurchaseServiceDemo {
 
         ElectricityPurchaseService service =
                 new ElectricityPurchaseService(repository);
+
 
         // 1. EMPTY REPOSITORY
         printSection("1. EMPTY REPOSITORY");

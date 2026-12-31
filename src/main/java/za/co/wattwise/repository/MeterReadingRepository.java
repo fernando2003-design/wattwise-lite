@@ -44,14 +44,22 @@ public class MeterReadingRepository {
         }
 
         if (existsById(reading.getId())) {
-            throw new IllegalArgumentException("Meter reading ID already exists: " + reading.getId());
+            throw new IllegalArgumentException(
+                    "Meter reading ID already exists: " + reading.getId()
+            );
+        }
+
+        if (existsByReadingDateTime(reading.getReadingDateTime())) {
+            throw new IllegalArgumentException(
+                    "A meter reading already exists for this date and time: "
+                            + reading.getReadingDateTime()
+            );
         }
 
         readings.add(reading);
 
         nextId = Math.max(nextId, (long) reading.getId() + 1);
     }
-
     // READ ALL IN CHRONOLOGICAL ORDER
     public List<MeterReading> findAll() {
 
@@ -89,6 +97,18 @@ public class MeterReadingRepository {
         for (MeterReading reading : readings) {
 
             if (reading.getId() == id) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+    // CHECK WHETHER A READING EXISTS FOR A DATE AND TIME
+    public boolean existsByReadingDateTime(LocalDateTime readingDateTime) {
+
+        for (MeterReading reading : readings) {
+
+            if (reading.getReadingDateTime().equals(readingDateTime)) {
                 return true;
             }
         }
